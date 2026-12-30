@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111716">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="だらっと">
+<title>だらっと</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>だらっと</h1>
+  <span id="status" role="status"></span>
+  <button id="openSettings" type="button">設定</button>
+</header>
+<button id="newPill" type="button" hidden></button>
+<main id="feed"></main>
+<p id="end" hidden></p>
+<div id="sentinel"></div>
+
+<dialog id="writeDialog" class="sheet" aria-labelledby="writeTitle">
+  <h2 id="writeTitle"></h2>
+  <p id="writeQuote" class="quote"></p>
+  <textarea id="writeText" rows="4" aria-label="本文"></textarea>
+  <div class="row">
+    <button type="button" data-close>やめる</button>
+    <button type="button" id="writeUndo" hidden>リポストを取り消す</button>
+    <button type="button" id="writeSend" class="primary"></button>
+  </div>
+</dialog>
+
+<dialog id="articleDialog" class="page">
+  <div class="pagebar"><button type="button" data-close>閉じる</button></div>
+  <article id="articleBody"></article>
+</dialog>
+
+<dialog id="settingsDialog" class="sheet" aria-labelledby="setTitle">
+  <h2 id="setTitle">設定</h2>
+  <label>投稿の置き場（GitHubの「持ち主/リポジトリ名」）
+    <input id="setRepo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name/muse-data"></label>
+  <label>鍵（このリポジトリ専用のトークン）
+    <input id="setToken" type="password" autocomplete="off"></label>
+  <p class="hint">鍵はこのスマホの中だけに保存され、GitHub以外には送られません。</p>
+  <p id="setError" class="error" role="alert"></p>
+  <div class="row">
+    <button type="button" data-close>やめる</button>
+    <button type="button" id="setSave" class="primary">保存して読み込む</button>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
